@@ -1,15 +1,1 @@
-[h1]Aqua Regia[/h1]
-
-Terraria mod that adds more water themed content
-
-[url=https://discord.gg/nZ4JM9DhzQ]Discord Server[/url]
-[url=https://github.com/nickpinecone/aqua-regia]Github Page[/url]
-
-[h2]Credits[/h2]
-[list]
-[*]Te234, Spriting
-[*]Someone with a short username, Spriting
-[*]StormdaHusky, Ideas
-[*]communistsnake, Ideas
-[*]TunaMilkShake, Emotional Support
-[/list] 
+This description will show up on the steam page, check out https://steamcommunity.com/comment/Guide/formattinghelp.
