@@ -1,1 +1,8 @@
+Items: {
+	WoodenWaterGun: {
+		DisplayName: Wooden Water Gun
+		Tooltip: ""
+	}
+}
 
+Projectiles.WoodenWaterProjectile.DisplayName: Wooden Water Projectile
