@@ -14,7 +14,7 @@ public class WoodenWaterGun : ModItem
         Item.knockBack = 1f;
 
         Item.DefaultToRangedWeapon(ModContent.ProjectileType<WoodenWaterProjectile>(),
-            ItemID.BottledWater, singleShotTime: 24, shotVelocity: 2f, hasAutoReuse: true);
+            ItemID.BottledWater, singleShotTime: 24, shotVelocity: 8f, hasAutoReuse: true);
     }
 
     public override Vector2? HoldoutOffset()
