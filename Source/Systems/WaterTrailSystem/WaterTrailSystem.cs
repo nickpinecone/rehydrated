@@ -40,7 +40,7 @@ public class WaterTrailSystem : ModSystem
         if (system._waterTrailDrops.Count >= maxDrops)
             return;
 
-        system._waterTrailDrops.Add(drop);
+        system._waterTrailDrops.Add(drop.Randomized());
     }
 
     public static void AddInterpolatedDrops(WaterTrailDrop drop, Vector2? previousPosition = null)
@@ -66,13 +66,15 @@ public class WaterTrailSystem : ModSystem
 
                 for (var i = 0; i < dropsAmount; i++)
                 {
-                    system._waterTrailDrops.Add(new WaterTrailDrop(
-                        drop.Position + step * (i + 1) * direction, drop.Color, drop.Velocity));
+                    system._waterTrailDrops.Add(
+                        new WaterTrailDrop(drop.Position + step * (i + 1) * direction, drop.Color,
+                            drop.Velocity).Randomized());
                 }
             }
         }
 
-        system._waterTrailDrops.Add(new WaterTrailDrop(drop.Position, drop.Color, drop.Velocity));
+        system._waterTrailDrops.Add(new WaterTrailDrop(drop.Position, drop.Color, drop.Velocity)
+            .Randomized());
     }
 
     public override void PostUpdateProjectiles()

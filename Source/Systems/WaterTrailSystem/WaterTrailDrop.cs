@@ -21,9 +21,9 @@ public struct WaterTrailDrop
     public Rectangle SourceRect { get; private set; } = Rectangle.Empty;
 
     public int Age { get; private set; } = 0;
-    public int Lifetime { get; } = 30;
+    public int Lifetime { get; private set; } = 30;
 
-    private readonly float _baseScale = 1f;
+    private float _baseScale = 1f;
 
     public WaterTrailDrop() : this(Vector2.Zero, Color.White, Vector2.Zero)
     {
@@ -38,8 +38,16 @@ public struct WaterTrailDrop
 
         Position = position;
         Color = color;
-        Velocity = velocity * Main.rand.NextFloat(0.9f, 1.1f);
-        Lifetime = lifetime + Main.rand.Next((int)(-lifetime * 0.1f), (int)(lifetime * 0.1f));
+        Velocity = velocity;
+        Lifetime = lifetime;
+
+        _baseScale = Scale;
+    }
+
+    private void Randomize()
+    {
+        Velocity = Velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(0.9f, 1.2f);
+        Lifetime += Main.rand.Next((int)(-Lifetime * 0.1f), (int)(Lifetime * 0.1f));
 
         Rotation = Main.rand.NextFloat(0f, MathHelper.PiOver2);
         SourceRect = new Rectangle(0, TextureHeight * Main.rand.Next(0, 3), TextureWidth,
@@ -47,6 +55,13 @@ public struct WaterTrailDrop
         Scale = Main.rand.NextFloat(0.8f, 1.1f);
 
         _baseScale = Scale;
+    }
+
+    public WaterTrailDrop Randomized()
+    {
+        var randomized = new WaterTrailDrop(Position, Color, Velocity, Lifetime);
+        randomized.Randomize();
+        return randomized;
     }
 
     public void IncreaseAge(int delta = 1)

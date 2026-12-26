@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -17,8 +18,14 @@ public class WoodenWaterGun : ModItem
             ItemID.BottledWater, singleShotTime: 20, shotVelocity: 12f, hasAutoReuse: true);
     }
 
+    public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity,
+        ref int type, ref int damage, ref float knockback)
+    {
+        position += velocity.SafeNormalize(Vector2.Zero) * 20f;
+    }
+
     public override Vector2? HoldoutOffset()
     {
-        return new Vector2(-2, 2);
+        return new Vector2(-2, 6);
     }
 }
