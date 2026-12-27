@@ -1,4 +1,5 @@
 using System.IO;
+using Microsoft.Xna.Framework;
 using TypedPath;
 
 namespace Rehydrated;
@@ -12,11 +13,16 @@ public partial class Assets : ITypedPath
 
 public partial class Assets
 {
+    public static class Colors
+    {
+        public static readonly Color WaterColor = new(81, 151, 237);
+    }
+
     public static class Terraria
     {
         public static class Images
         {
-            public static string MagicPixel => "Terraria/Images/MagicPixel";
+            public const string MagicPixel = "Terraria/Images/MagicPixel";
         }
     }
 }

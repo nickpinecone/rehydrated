@@ -4,7 +4,7 @@ using Terraria.ModLoader;
 
 namespace Rehydrated.Global.Items;
 
-public class BottledWaterAmmo : GlobalItem
+public class BottledWaterAsAmmo : GlobalItem
 {
     public override bool AppliesToEntity(Item entity, bool lateInstantiation)
     {

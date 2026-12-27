@@ -3,14 +3,16 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Rehydrated.Weapons.WoodenWaterGun;
+namespace Rehydrated.Weapons.WoodenWater;
 
 public class WoodenWaterGun : ModItem
 {
-    public override string Texture => Assets.Sprites.Weapons.WoodenWaterGun.wooden_water_gun;
+    public override string Texture => Assets.Sprites.Weapons.WoodenWater.wooden_water_gun;
 
     public override void SetDefaults()
     {
+        Item.width = 38;
+        Item.height = 22;
         Item.damage = 4;
         Item.knockBack = 1f;
 

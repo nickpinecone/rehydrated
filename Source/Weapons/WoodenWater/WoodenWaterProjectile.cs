@@ -1,15 +1,17 @@
-using System;
 using Microsoft.Xna.Framework;
-using Rehydrated.Systems.WaterTrailSystem;
+using Rehydrated.Systems.WaterTrail;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace Rehydrated.Weapons.WoodenWaterGun;
+namespace Rehydrated.Weapons.WoodenWater;
 
 public class WoodenWaterProjectile : ModProjectile
 {
     public override string Texture => Assets.Terraria.Images.MagicPixel;
+
+    private ref float AIGravityTimer => ref Projectile.ai[0];
+    private ref float AIGravityFactor => ref Projectile.ai[1];
 
     private Vector2? _previousCenter;
 
@@ -25,18 +27,23 @@ public class WoodenWaterProjectile : ModProjectile
 
     public override void OnSpawn(IEntitySource source)
     {
-        Projectile.ai[1] = Main.rand.NextFloat(1f, 3f);
+        AIGravityTimer = 0f;
+        AIGravityFactor = Main.rand.NextFloat(1f, 3f);
+    }
+
+    public override void OnKill(int timeLeft)
+    {
+        WaterTrailEffects.KillBurst(_previousCenter ?? Projectile.Center, Projectile.oldVelocity);
     }
 
     public override void AI()
     {
-        Projectile.ai[0] += Projectile.ai[1];
-        if (Projectile.ai[0] > 15f)
+        AIGravityTimer += AIGravityFactor;
+        if (AIGravityTimer > 15f)
             Projectile.velocity.Y += 0.1f;
 
-        WaterTrailSystem.AddInterpolatedDrops(
-            new WaterTrailDrop(Projectile.Center, new Color(81, 151, 237), Projectile.velocity),
-            _previousCenter);
+        WaterTrailSystem.EmitTrail(Projectile.Center, _previousCenter, Assets.Colors.WaterColor,
+            Projectile.velocity);
 
         _previousCenter = Projectile.Center;
     }
