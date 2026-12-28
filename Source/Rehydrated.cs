@@ -2,6 +2,4 @@ using Terraria.ModLoader;
 
 namespace Rehydrated;
 
-public class Rehydrated : Mod
-{
-}
+public class Rehydrated : Mod { }

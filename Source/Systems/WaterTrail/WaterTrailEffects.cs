@@ -13,11 +13,17 @@ public static class WaterTrailEffects
         for (var i = 0; i < amount; i++)
         {
             var scale = Main.rand.NextFloat(0.6f, 1.2f);
-            var newVelocity = velocity.RotatedByRandom(MathHelper.ToRadians(15f)) *
-                              Main.rand.NextFloat(0.4f, 0.8f) * (1.2f - scale);
+            var newVelocity =
+                velocity.RotatedByRandom(MathHelper.ToRadians(15f))
+                * Main.rand.NextFloat(0.4f, 0.8f)
+                * (1.2f - scale);
 
-            var dust = Dust.NewDustPerfect(position, ModContent.DustType<WaterProjectileDust>(),
-                newVelocity, Scale: scale);
+            var dust = Dust.NewDustPerfect(
+                position,
+                ModContent.DustType<WaterProjectileDust>(),
+                newVelocity,
+                Scale: scale
+            );
 
             dust.customData = color;
             dust.noGravity = scale > 0.8f;

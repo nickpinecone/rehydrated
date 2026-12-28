@@ -16,7 +16,8 @@ public class PumpUISystem : ModSystem
 
     public override void Load()
     {
-        if (Main.dedServ) return;
+        if (Main.dedServ)
+            return;
 
         _interface = new UserInterface();
         _state = new PumpUIState();
@@ -47,17 +48,24 @@ public class PumpUISystem : ModSystem
 
         const string afterLayer = "Vanilla: Resource Bars";
         var layerIndex = layers.FindIndex(layer => layer.Name.Equals(afterLayer));
-        if (layerIndex == -1) throw new Exception($"Could not find layer: {afterLayer}");
+        if (layerIndex == -1)
+            throw new Exception($"Could not find layer: {afterLayer}");
 
-        layers.Insert(layerIndex + 1, new LegacyGameInterfaceLayer("Rehydrated: Resource Bars",
-            delegate
-            {
-                if (_lastUpdateUI != null && _interface?.CurrentState != null)
+        layers.Insert(
+            layerIndex + 1,
+            new LegacyGameInterfaceLayer(
+                "Rehydrated: Resource Bars",
+                delegate
                 {
-                    _interface.Draw(Main.spriteBatch, _lastUpdateUI);
-                }
+                    if (_lastUpdateUI != null && _interface?.CurrentState != null)
+                    {
+                        _interface.Draw(Main.spriteBatch, _lastUpdateUI);
+                    }
 
-                return true;
-            }, InterfaceScaleType.UI));
+                    return true;
+                },
+                InterfaceScaleType.UI
+            )
+        );
     }
 }

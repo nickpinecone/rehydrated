@@ -36,8 +36,11 @@ public class WoodenWaterProjectile : WaterProjectile
 
     public override void OnKill(int timeLeft)
     {
-        WaterTrailEffects.KillBurst(_previousCenter ?? Projectile.Center, Projectile.oldVelocity,
-            AmmoData.Color);
+        WaterTrailEffects.KillBurst(
+            _previousCenter ?? Projectile.Center,
+            Projectile.oldVelocity,
+            AmmoData.Color
+        );
     }
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -51,8 +54,12 @@ public class WoodenWaterProjectile : WaterProjectile
         if (AIGravityTimer > 15f)
             Projectile.velocity.Y += 0.1f;
 
-        WaterTrailSystem.EmitTrail(Projectile.Center, _previousCenter, AmmoData.Color,
-            Projectile.velocity);
+        WaterTrailSystem.EmitTrail(
+            Projectile.Center,
+            _previousCenter,
+            AmmoData.Color,
+            Projectile.velocity
+        );
 
         _previousCenter = Projectile.Center;
     }

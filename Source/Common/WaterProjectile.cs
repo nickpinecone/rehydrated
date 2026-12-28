@@ -5,11 +5,11 @@ using Terraria.ModLoader;
 namespace Rehydrated.Common;
 
 /// <summary>
-/// Base class for projectiles affected by <see cref="BottledAmmo"/> 
+/// Base class for projectiles affected by <see cref="BottledAmmo"/>
 /// </summary>
 /// <remarks>
 /// Does not apply any effects automatically.
-/// Projectiles decide how to use <see cref="AmmoData"/> themselves 
+/// Projectiles decide how to use <see cref="AmmoData"/> themselves
 /// </remarks>
 public abstract class WaterProjectile : ModProjectile
 {

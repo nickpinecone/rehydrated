@@ -13,10 +13,7 @@ public class PumpUIState : UIState
     {
         base.OnInitialize();
 
-        _primary = new PumpGaugeElement()
-        {
-            HAlign = 0.5f,
-        };
+        _primary = new PumpGaugeElement() { HAlign = 0.5f };
         _primary.Top.Set(16f, 0f);
 
         Append(_primary);

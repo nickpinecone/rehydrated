@@ -19,9 +19,13 @@ public class WoodenWaterGun : PumpWeapon
         Item.damage = 4;
         Item.knockBack = 1f;
 
-        Item.DefaultToRangedWeapon(ModContent.ProjectileType<WoodenWaterProjectile>(),
-            ModContent.ItemType<BottledWater>(), singleShotTime: 20, shotVelocity: 12f,
-            hasAutoReuse: true);
+        Item.DefaultToRangedWeapon(
+            ModContent.ProjectileType<WoodenWaterProjectile>(),
+            ModContent.ItemType<BottledWater>(),
+            singleShotTime: 20,
+            shotVelocity: 12f,
+            hasAutoReuse: true
+        );
     }
 
     public override void HoldItem(Player player)
@@ -34,8 +38,14 @@ public class WoodenWaterGun : PumpWeapon
         return state.TryConsume(state.Max);
     }
 
-    public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity,
-        ref int type, ref int damage, ref float knockback)
+    public override void ModifyShootStats(
+        Player player,
+        ref Vector2 position,
+        ref Vector2 velocity,
+        ref int type,
+        ref int damage,
+        ref float knockback
+    )
     {
         position += velocity.SafeNormalize(Vector2.Zero) * 20f;
     }

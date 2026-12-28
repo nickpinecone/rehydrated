@@ -18,7 +18,8 @@ public abstract class PumpWeapon : ModItem
 
     protected void UpdatePump(Player player)
     {
-        if (player.whoAmI != Main.myPlayer) return;
+        if (player.whoAmI != Main.myPlayer)
+            return;
 
         var pumpPlayer = player.GetModPlayer<PumpPlayer>();
         var pump = pumpPlayer.GetPump(Item.type, PumpMax);

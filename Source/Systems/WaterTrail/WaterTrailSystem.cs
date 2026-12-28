@@ -43,8 +43,12 @@ public class WaterTrailSystem : ModSystem
     /// <summary>
     /// Emit interpolated drops from <see cref="position"/> to <see cref="previousPosition"/>
     /// </summary>
-    public static void EmitTrail(Vector2 position, Vector2? previousPosition, Color color,
-        Vector2 velocity)
+    public static void EmitTrail(
+        Vector2 position,
+        Vector2? previousPosition,
+        Color color,
+        Vector2 velocity
+    )
     {
         if (_instance is null)
             return;
@@ -62,14 +66,19 @@ public class WaterTrailSystem : ModSystem
 
             if (distance >= WaterTrailDrop.FrameRadius)
             {
-                var dropsAmount = (int)Math.Clamp(distance / WaterTrailDrop.FrameRadius, 0,
-                    Math.Min(dropsLeft - 1, 100));
+                var dropsAmount = (int)
+                    Math.Clamp(
+                        distance / WaterTrailDrop.FrameRadius,
+                        0,
+                        Math.Min(dropsLeft - 1, 100)
+                    );
                 var step = distance / (dropsAmount + 1);
 
                 for (var i = 0; i < dropsAmount; i++)
                 {
-                    _instance._drops.Add(new WaterTrailDrop(position + step * (i + 1) * direction,
-                        color, velocity));
+                    _instance._drops.Add(
+                        new WaterTrailDrop(position + step * (i + 1) * direction, color, velocity)
+                    );
                 }
             }
         }
@@ -103,12 +112,22 @@ public class WaterTrailSystem : ModSystem
         if (_drops.Count <= 0)
             return;
 
-        Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend,
-            Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null,
-            Main.GameViewMatrix.TransformationMatrix);
+        Main.spriteBatch.Begin(
+            SpriteSortMode.Deferred,
+            BlendState.AlphaBlend,
+            Main.DefaultSamplerState,
+            DepthStencilState.None,
+            Main.Rasterizer,
+            null,
+            Main.GameViewMatrix.TransformationMatrix
+        );
 
-        var viewRect = new Rectangle((int)Main.ViewPosition.X, (int)Main.ViewPosition.Y,
-            (int)Main.ViewSize.X, (int)Main.ViewSize.Y);
+        var viewRect = new Rectangle(
+            (int)Main.ViewPosition.X,
+            (int)Main.ViewPosition.Y,
+            (int)Main.ViewSize.X,
+            (int)Main.ViewSize.Y
+        );
         viewRect.Inflate(WaterTrailDrop.MaxFrameRadius, WaterTrailDrop.MaxFrameRadius);
 
         foreach (var drop in _drops)
@@ -116,12 +135,16 @@ public class WaterTrailSystem : ModSystem
             if (!viewRect.Contains(drop.Position.ToPoint()))
                 continue;
 
-            Main.EntitySpriteDraw(_dropTexture.Value, drop.Position - Main.screenPosition,
+            Main.EntitySpriteDraw(
+                _dropTexture.Value,
+                drop.Position - Main.screenPosition,
                 drop.Frame,
                 drop.Color.MultiplyRGBA(Lighting.GetColor(drop.Position.ToTileCoordinates())),
                 drop.Rotation,
                 new Vector2(WaterTrailDrop.FrameWidth / 2f, WaterTrailDrop.FrameHeight / 2f),
-                drop.Scale, SpriteEffects.None);
+                drop.Scale,
+                SpriteEffects.None
+            );
         }
 
         Main.spriteBatch.End();

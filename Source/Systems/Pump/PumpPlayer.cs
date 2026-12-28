@@ -24,15 +24,25 @@ public class PumpPlayer : ModPlayer
 
     public override void PostUpdate()
     {
-        if (Player.whoAmI != Main.myPlayer) return;
+        if (Player.whoAmI != Main.myPlayer)
+            return;
 
-        if (PlayerInput.Triggers.JustPressed.MouseRight && Player.controlUseTile &&
-            !Player.tileInteractionHappened && !Player.mouseInterface &&
-            !CaptureManager.Instance.Active && !Main.HoveringOverAnNPC && !Player
+        if (
+            PlayerInput.Triggers.JustPressed.MouseRight
+            && Player.controlUseTile
+            && !Player.tileInteractionHappened
+            && !Player.mouseInterface
+            && !CaptureManager.Instance.Active
+            && !Main.HoveringOverAnNPC
+            && !Player
                 .GetListOfProjectilesToInteractWithHack()
-                .Any(projId => Main.projectile[projId].Hitbox.Contains(Main.MouseWorld.ToPoint()) ||
-                               Main.SmartInteractProj == projId) &&
-            !Main.SmartInteractShowingGenuine && Player.HeldItem.ModItem is PumpWeapon weapon)
+                .Any(projId =>
+                    Main.projectile[projId].Hitbox.Contains(Main.MouseWorld.ToPoint())
+                    || Main.SmartInteractProj == projId
+                )
+            && !Main.SmartInteractShowingGenuine
+            && Player.HeldItem.ModItem is PumpWeapon weapon
+        )
         {
             weapon.TryUsePump(Player, GetPump(weapon.Type, weapon.PumpMax));
         }

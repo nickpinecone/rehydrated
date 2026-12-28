@@ -5,7 +5,7 @@ using Terraria.ModLoader;
 namespace Rehydrated.Common;
 
 /// <summary>
-/// Base class for ammo that affect <see cref="WaterProjectile"/> 
+/// Base class for ammo that affect <see cref="WaterProjectile"/>
 /// </summary>
 /// <remarks>
 /// Override the <see cref="ModifyWaterAmmoData"/> to define the effects this ammo has
@@ -27,7 +27,5 @@ public abstract class BottledAmmo : ModItem
         Item.DamageType = DamageClass.Ranged;
     }
 
-    public virtual void ModifyWaterAmmoData(WaterAmmoData data)
-    {
-    }
+    public virtual void ModifyWaterAmmoData(WaterAmmoData data) { }
 }

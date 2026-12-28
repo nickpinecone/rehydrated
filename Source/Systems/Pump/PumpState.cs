@@ -38,7 +38,8 @@ public class PumpState
             throw new ArgumentException("amount must be greater than 0", nameof(amount));
         }
 
-        if (Current < amount) return false;
+        if (Current < amount)
+            return false;
 
         Current -= amount;
         return true;

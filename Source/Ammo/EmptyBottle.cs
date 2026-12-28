@@ -22,9 +22,6 @@ public class EmptyBottle : ModItem
 
     public override void AddRecipes()
     {
-        CreateRecipe(25)
-            .AddIngredient(ItemID.Glass, 1)
-            .AddTile(TileID.Furnaces)
-            .Register();
+        CreateRecipe(25).AddIngredient(ItemID.Glass, 1).AddTile(TileID.Furnaces).Register();
     }
 }

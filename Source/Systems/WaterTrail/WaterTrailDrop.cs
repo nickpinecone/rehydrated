@@ -42,11 +42,11 @@ public class WaterTrailDrop
         Position = position;
         Color = color;
         Velocity = velocity.SafeNormalize(Vector2.Zero) * Main.rand.NextFloat(0.9f, 1.2f);
-        LifetimeTicks = lifetimeTicks +
-                        Main.rand.Next((int)(-lifetimeTicks * 0.1f), (int)(lifetimeTicks * 0.1f));
+        LifetimeTicks =
+            lifetimeTicks
+            + Main.rand.Next((int)(-lifetimeTicks * 0.1f), (int)(lifetimeTicks * 0.1f));
         Rotation = Main.rand.NextFloat(0f, MathHelper.PiOver2);
-        Frame =
-            new Rectangle(0, FrameStride * Main.rand.Next(0, 3), FrameWidth, FrameHeight);
+        Frame = new Rectangle(0, FrameStride * Main.rand.Next(0, 3), FrameWidth, FrameHeight);
         Scale = Main.rand.NextFloat(0.8f, MaxScale);
 
         _baseScale = Scale;
@@ -65,8 +65,10 @@ public class WaterTrailDrop
         if (AgeTicks >= halfLifetime)
         {
             Scale = Math.Clamp(
-                _baseScale * (LifetimeTicks - AgeTicks) / (LifetimeTicks - halfLifetime), 0f,
-                _baseScale);
+                _baseScale * (LifetimeTicks - AgeTicks) / (LifetimeTicks - halfLifetime),
+                0f,
+                _baseScale
+            );
         }
 
         Position += Velocity;

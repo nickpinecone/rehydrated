@@ -13,7 +13,7 @@ public class PumpGaugeElement : UIElement
         Bottom,
         Left,
         Right,
-        Count
+        Count,
     }
 
     public const int BorderWidth = 2;
@@ -42,13 +42,21 @@ public class PumpGaugeElement : UIElement
 
         borders[(int)BorderSides.Top] = new Rectangle(rect.X, rect.Y, rect.Width, BorderWidth);
 
-        borders[(int)BorderSides.Bottom] = new Rectangle(rect.X, rect.Y + rect.Height - BorderWidth,
-            rect.Width, BorderWidth);
+        borders[(int)BorderSides.Bottom] = new Rectangle(
+            rect.X,
+            rect.Y + rect.Height - BorderWidth,
+            rect.Width,
+            BorderWidth
+        );
 
         borders[(int)BorderSides.Left] = new Rectangle(rect.X, rect.Y, BorderWidth, rect.Height);
 
-        borders[(int)BorderSides.Right] = new Rectangle(rect.X + rect.Width - BorderWidth, rect.Y,
-            BorderWidth, rect.Height);
+        borders[(int)BorderSides.Right] = new Rectangle(
+            rect.X + rect.Width - BorderWidth,
+            rect.Y,
+            BorderWidth,
+            rect.Height
+        );
 
         var borderColor = Pumped ? Color.Gold : Color.White;
 

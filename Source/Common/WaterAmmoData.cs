@@ -4,7 +4,7 @@ using Terraria;
 namespace Rehydrated.Common;
 
 /// <summary>
-/// Data-carrier contract for <see cref="BottledAmmo"/> and <see cref="WaterProjectile"/> 
+/// Data-carrier contract for <see cref="BottledAmmo"/> and <see cref="WaterProjectile"/>
 /// </summary>
 public class WaterAmmoData
 {
