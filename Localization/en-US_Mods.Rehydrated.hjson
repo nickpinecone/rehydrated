@@ -3,6 +3,21 @@ Items: {
 		DisplayName: Wooden Water Gun
 		Tooltip: ""
 	}
+
+	BottledWater: {
+		DisplayName: Bottled Water
+		Tooltip: ""
+	}
+
+	EmptyBottle: {
+		DisplayName: Empty Bottle
+		Tooltip: ""
+	}
+
+	BottledCryogel: {
+		DisplayName: Bottled Cryogel
+		Tooltip: ""
+	}
 }
 
 Projectiles.WoodenWaterProjectile.DisplayName: Wooden Water Projectile

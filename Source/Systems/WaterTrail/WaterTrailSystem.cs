@@ -2,12 +2,17 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Rehydrated.Common;
 using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
 namespace Rehydrated.Systems.WaterTrail;
 
+/// <summary>
+/// Custom water trail renderer for <see cref="WaterProjectile"/> based projectiles.
+/// Introduced to bypass the <see cref="Dust"/> hard-coded amount capacity
+/// </summary>
 [Autoload(Side = ModSide.Client)]
 public class WaterTrailSystem : ModSystem
 {
@@ -35,6 +40,9 @@ public class WaterTrailSystem : ModSystem
         _drops.Clear();
     }
 
+    /// <summary>
+    /// Emit interpolated drops from <see cref="position"/> to <see cref="previousPosition"/>
+    /// </summary>
     public static void EmitTrail(Vector2 position, Vector2? previousPosition, Color color,
         Vector2 velocity)
     {

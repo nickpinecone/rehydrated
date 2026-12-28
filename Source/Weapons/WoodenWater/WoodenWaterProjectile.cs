@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Rehydrated.Common;
 using Rehydrated.Systems.WaterTrail;
 using Terraria;
 using Terraria.DataStructures;
@@ -6,7 +7,7 @@ using Terraria.ModLoader;
 
 namespace Rehydrated.Weapons.WoodenWater;
 
-public class WoodenWaterProjectile : ModProjectile
+public class WoodenWaterProjectile : WaterProjectile
 {
     public override string Texture => Assets.Terraria.Images.MagicPixel;
 
@@ -27,13 +28,21 @@ public class WoodenWaterProjectile : ModProjectile
 
     public override void OnSpawn(IEntitySource source)
     {
+        base.OnSpawn(source);
+
         AIGravityTimer = 0f;
         AIGravityFactor = Main.rand.NextFloat(1f, 3f);
     }
 
     public override void OnKill(int timeLeft)
     {
-        WaterTrailEffects.KillBurst(_previousCenter ?? Projectile.Center, Projectile.oldVelocity);
+        WaterTrailEffects.KillBurst(_previousCenter ?? Projectile.Center, Projectile.oldVelocity,
+            AmmoData.Color);
+    }
+
+    public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
+    {
+        AmmoData.ApplyBuff(target);
     }
 
     public override void AI()
@@ -42,7 +51,7 @@ public class WoodenWaterProjectile : ModProjectile
         if (AIGravityTimer > 15f)
             Projectile.velocity.Y += 0.1f;
 
-        WaterTrailSystem.EmitTrail(Projectile.Center, _previousCenter, Assets.Colors.WaterColor,
+        WaterTrailSystem.EmitTrail(Projectile.Center, _previousCenter, AmmoData.Color,
             Projectile.velocity);
 
         _previousCenter = Projectile.Center;

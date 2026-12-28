@@ -4,6 +4,9 @@ using Terraria;
 
 namespace Rehydrated.Systems.WaterTrail;
 
+/// <summary>
+/// Individual drop used by <see cref="WaterTrailSystem"/> to track and render in the trail
+/// </summary>
 public class WaterTrailDrop
 {
     private const float MaxScale = 1.1f;

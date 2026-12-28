@@ -1,6 +1,6 @@
 using Microsoft.Xna.Framework;
+using Rehydrated.Ammo;
 using Terraria;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Rehydrated.Weapons.WoodenWater;
@@ -17,7 +17,8 @@ public class WoodenWaterGun : ModItem
         Item.knockBack = 1f;
 
         Item.DefaultToRangedWeapon(ModContent.ProjectileType<WoodenWaterProjectile>(),
-            ItemID.BottledWater, singleShotTime: 20, shotVelocity: 12f, hasAutoReuse: true);
+            ModContent.ItemType<BottledWater>(), singleShotTime: 20, shotVelocity: 12f,
+            hasAutoReuse: true);
     }
 
     public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity,

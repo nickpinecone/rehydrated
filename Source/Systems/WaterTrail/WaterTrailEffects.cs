@@ -7,7 +7,7 @@ namespace Rehydrated.Systems.WaterTrail;
 
 public static class WaterTrailEffects
 {
-    public static void KillBurst(Vector2 position, Vector2 velocity)
+    public static void KillBurst(Vector2 position, Vector2 velocity, Color color)
     {
         var amount = Main.rand.Next(20, 40);
         for (var i = 0; i < amount; i++)
@@ -19,7 +19,7 @@ public static class WaterTrailEffects
             var dust = Dust.NewDustPerfect(position, ModContent.DustType<WaterProjectileDust>(),
                 newVelocity, Scale: scale);
 
-            dust.customData = Assets.Colors.WaterColor;
+            dust.customData = color;
             dust.noGravity = scale > 0.8f;
         }
     }
