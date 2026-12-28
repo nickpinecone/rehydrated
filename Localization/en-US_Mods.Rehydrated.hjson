@@ -1,7 +1,9 @@
+UI.PumpGauge: Pump Gauge: {0}%
+
 Items: {
 	WoodenWaterGun: {
 		DisplayName: Wooden Water Gun
-		Tooltip: ""
+		Tooltip: Uses {$Mods.Rehydrated.Items.BottledWater.DisplayName} [i:Rehydrated/BottledWater] as ammo
 	}
 
 	BottledWater: {

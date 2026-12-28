@@ -13,8 +13,8 @@ namespace Rehydrated.Common;
 /// </remarks>
 public abstract class PumpWeapon : ModItem
 {
-    public abstract float PumpMax { get; }
-    protected float PumpChargePerTick { get; set; } = 1f;
+    public abstract float PumpMaxTicks { get; }
+    protected virtual float PumpChargePerTick { get; } = 1f;
 
     protected void UpdatePump(Player player)
     {
@@ -22,7 +22,7 @@ public abstract class PumpWeapon : ModItem
             return;
 
         var pumpPlayer = player.GetModPlayer<PumpPlayer>();
-        var pump = pumpPlayer.GetPump(Item.type, PumpMax);
+        var pump = pumpPlayer.GetPump(Item.type, PumpMaxTicks);
 
         pump.Step(PumpChargePerTick);
     }

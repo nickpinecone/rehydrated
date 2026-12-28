@@ -44,7 +44,7 @@ public class PumpPlayer : ModPlayer
             && Player.HeldItem.ModItem is PumpWeapon weapon
         )
         {
-            weapon.TryUsePump(Player, GetPump(weapon.Type, weapon.PumpMax));
+            weapon.TryUsePump(Player, GetPump(weapon.Type, weapon.PumpMaxTicks));
         }
     }
 

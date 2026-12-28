@@ -13,8 +13,9 @@ public class PumpUIState : UIState
     {
         base.OnInitialize();
 
-        _primary = new PumpGaugeElement() { HAlign = 0.5f };
+        _primary = new PumpGaugeElement() { HAlign = 1f };
         _primary.Top.Set(16f, 0f);
+        _primary.Left.Set(-330f, 0f);
 
         Append(_primary);
     }
@@ -26,7 +27,7 @@ public class PumpUIState : UIState
         if (Main.LocalPlayer.HeldItem.ModItem is PumpWeapon weapon)
         {
             var pumpPlayer = Main.LocalPlayer.GetModPlayer<PumpPlayer>();
-            var pump = pumpPlayer.GetPump(weapon.Type, weapon.PumpMax);
+            var pump = pumpPlayer.GetPump(weapon.Type, weapon.PumpMaxTicks);
 
             _primary.ApplyState(pump);
             _primary.Visible = true;

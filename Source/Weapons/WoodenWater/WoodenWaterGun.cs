@@ -10,7 +10,7 @@ namespace Rehydrated.Weapons.WoodenWater;
 public class WoodenWaterGun : PumpWeapon
 {
     public override string Texture => Assets.Sprites.Weapons.WoodenWater.wooden_water_gun;
-    public override float PumpMax => 160f;
+    public override float PumpMaxTicks => 8f * 60f;
 
     public override void SetDefaults()
     {
