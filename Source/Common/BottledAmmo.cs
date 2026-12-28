@@ -14,11 +14,15 @@ public abstract class BottledAmmo : ModItem
 {
     public override void SetStaticDefaults()
     {
+        base.SetStaticDefaults();
+
         Item.ResearchUnlockCount = 50;
     }
 
     public override void SetDefaults()
     {
+        base.SetDefaults();
+
         Item.width = 14;
         Item.height = 28;
         Item.consumable = true;

@@ -25,6 +25,8 @@ public class WaterTrailSystem : ModSystem
 
     public override void Load()
     {
+        base.Load();
+
         _instance = this;
         _dropTexture = ModContent.Request<Texture2D>(Assets.Sprites.Dusts.water_projectile_dust);
     }
@@ -33,11 +35,15 @@ public class WaterTrailSystem : ModSystem
     {
         _instance = null;
         _drops.Clear();
+
+        base.Unload();
     }
 
     public override void ClearWorld()
     {
         _drops.Clear();
+
+        base.ClearWorld();
     }
 
     /// <summary>
@@ -88,6 +94,8 @@ public class WaterTrailSystem : ModSystem
 
     public override void PostUpdateProjectiles()
     {
+        base.PostUpdateProjectiles();
+
         var i = 0;
         while (i < _drops.Count)
         {
@@ -109,6 +117,8 @@ public class WaterTrailSystem : ModSystem
 
     public override void PostDrawTiles()
     {
+        base.PostDrawTiles();
+
         if (_drops.Count <= 0)
             return;
 

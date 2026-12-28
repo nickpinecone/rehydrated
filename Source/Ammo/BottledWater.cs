@@ -17,11 +17,15 @@ public class BottledWater : BottledAmmo
 
     public override void ModifyWaterAmmoData(WaterAmmoData data)
     {
+        base.ModifyWaterAmmoData(data);
+
         data.Color = Assets.Colors.WaterColor;
     }
 
     public override void AddRecipes()
     {
+        base.AddRecipes();
+
         CreateRecipe(25)
             .AddIngredient(ModContent.ItemType<EmptyBottle>(), 25)
             .AddCondition(Condition.NearWater)

@@ -18,6 +18,8 @@ public class PumpUISystem : ModSystem
 
     public override void Load()
     {
+        base.Load();
+
         PumpGaugeText ??= Mod.GetLocalization("UI.PumpGauge");
 
         _interface = new UserInterface();
@@ -32,10 +34,14 @@ public class PumpUISystem : ModSystem
         _interface = null;
         _state = null;
         _lastUpdateUI = null;
+
+        base.Unload();
     }
 
     public override void UpdateUI(GameTime gameTime)
     {
+        base.UpdateUI(gameTime);
+
         _lastUpdateUI = gameTime;
         if (_interface?.CurrentState is not null)
         {

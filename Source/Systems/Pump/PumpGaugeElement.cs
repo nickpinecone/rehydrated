@@ -90,6 +90,8 @@ public class PumpGaugeElement : UIElement
 
     protected override void DrawSelf(SpriteBatch spriteBatch)
     {
+        base.DrawSelf(spriteBatch);
+
         if (!Visible)
         {
             return;

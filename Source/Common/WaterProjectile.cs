@@ -17,6 +17,8 @@ public abstract class WaterProjectile : ModProjectile
 
     public override void OnSpawn(IEntitySource source)
     {
+        base.OnSpawn(source);
+
         if (source is EntitySource_ItemUse_WithAmmo { AmmoItemIdUsed: var ammoId })
         {
             ApplyWaterAmmoDataFromId(ammoId);
@@ -25,11 +27,15 @@ public abstract class WaterProjectile : ModProjectile
 
     public override void SendExtraAI(BinaryWriter writer)
     {
+        base.SendExtraAI(writer);
+
         writer.Write(AmmoData.Id);
     }
 
     public override void ReceiveExtraAI(BinaryReader reader)
     {
+        base.ReceiveExtraAI(reader);
+
         var ammoId = reader.ReadInt32();
         ApplyWaterAmmoDataFromId(ammoId);
     }

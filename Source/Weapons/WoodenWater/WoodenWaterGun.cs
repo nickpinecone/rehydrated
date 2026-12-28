@@ -14,6 +14,8 @@ public class WoodenWaterGun : PumpWeapon
 
     public override void SetDefaults()
     {
+        base.SetDefaults();
+
         Item.width = 38;
         Item.height = 22;
         Item.damage = 4;
@@ -30,6 +32,8 @@ public class WoodenWaterGun : PumpWeapon
 
     public override void HoldItem(Player player)
     {
+        base.HoldItem(player);
+
         UpdatePump(player);
     }
 
@@ -47,6 +51,15 @@ public class WoodenWaterGun : PumpWeapon
         ref float knockback
     )
     {
+        base.ModifyShootStats(
+            player,
+            ref position,
+            ref velocity,
+            ref type,
+            ref damage,
+            ref knockback
+        );
+
         position += velocity.SafeNormalize(Vector2.Zero) * 20f;
     }
 

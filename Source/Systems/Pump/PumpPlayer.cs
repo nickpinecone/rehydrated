@@ -14,16 +14,22 @@ public class PumpPlayer : ModPlayer
 
     public override void OnEnterWorld()
     {
+        base.OnEnterWorld();
+
         _states.Clear();
     }
 
     public override void OnRespawn()
     {
+        base.OnRespawn();
+
         _states.Clear();
     }
 
     public override void PostUpdate()
     {
+        base.PostUpdate();
+
         if (Player.whoAmI != Main.myPlayer)
             return;
 

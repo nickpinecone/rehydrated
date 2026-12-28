@@ -18,6 +18,8 @@ public class WoodenWaterProjectile : WaterProjectile
 
     public override void SetDefaults()
     {
+        base.SetDefaults();
+
         Projectile.width = 12;
         Projectile.height = 12;
         Projectile.friendly = true;
@@ -36,6 +38,8 @@ public class WoodenWaterProjectile : WaterProjectile
 
     public override void OnKill(int timeLeft)
     {
+        base.OnKill(timeLeft);
+
         WaterTrailEffects.KillBurst(
             _previousCenter ?? Projectile.Center,
             Projectile.oldVelocity,
@@ -45,11 +49,15 @@ public class WoodenWaterProjectile : WaterProjectile
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
+        base.OnHitNPC(target, hit, damageDone);
+
         AmmoData.ApplyBuff(target);
     }
 
     public override void AI()
     {
+        base.AI();
+
         AIGravityTimer += AIGravityFactor;
         if (AIGravityTimer > 15f)
             Projectile.velocity.Y += 0.1f;
@@ -66,6 +74,8 @@ public class WoodenWaterProjectile : WaterProjectile
 
     public override bool PreDraw(ref Color lightColor)
     {
+        base.PreDraw(ref lightColor);
+
         return false;
     }
 }
