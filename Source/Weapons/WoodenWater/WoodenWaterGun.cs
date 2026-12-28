@@ -1,13 +1,16 @@
 using Microsoft.Xna.Framework;
 using Rehydrated.Ammo;
+using Rehydrated.Common;
+using Rehydrated.Systems.Pump;
 using Terraria;
 using Terraria.ModLoader;
 
 namespace Rehydrated.Weapons.WoodenWater;
 
-public class WoodenWaterGun : ModItem
+public class WoodenWaterGun : PumpWeapon
 {
     public override string Texture => Assets.Sprites.Weapons.WoodenWater.wooden_water_gun;
+    public override float PumpMax => 160f;
 
     public override void SetDefaults()
     {
@@ -19,6 +22,16 @@ public class WoodenWaterGun : ModItem
         Item.DefaultToRangedWeapon(ModContent.ProjectileType<WoodenWaterProjectile>(),
             ModContent.ItemType<BottledWater>(), singleShotTime: 20, shotVelocity: 12f,
             hasAutoReuse: true);
+    }
+
+    public override void HoldItem(Player player)
+    {
+        UpdatePump(player);
+    }
+
+    public override bool TryUsePump(Player player, PumpState state)
+    {
+        return state.TryConsume(state.Max);
     }
 
     public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity,
